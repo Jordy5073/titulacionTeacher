@@ -1,6 +1,7 @@
 import {Routes} from '@angular/router';
 import {MY_ROUTES} from '@routes';
 import {CareerComponent} from "@modules/admin/work-flows/career-registration/components/career/career.component";
+import { ListAsignatureComponent } from './work-flows/teacher-component/components/list-asignature-component/list-asignature-component';
 
 export default [
     {
@@ -8,4 +9,11 @@ export default [
         title: 'Listado de Usuarios',
         loadComponent: () => CareerComponent
     },
+    {
+        path: 'teacher',
+        title: 'Listado de estudiantes',
+        loadComponent: () => ListAsignatureComponent
+    }   
+
+
 ] as Routes;
