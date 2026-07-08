@@ -1,0 +1,107 @@
+.cards-container{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(330px,1fr));
+
+    gap:1.5rem;
+
+}
+
+.teacher-card{
+
+    background:var(--surface-card);
+
+    border-radius:14px;
+
+    border:1px solid var(--surface-border);
+
+    overflow:hidden;
+
+    display:flex;
+
+    flex-direction:column;
+
+    transition:.25s;
+
+}
+
+.teacher-card:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:0 10px 20px rgba(0,0,0,.08);
+
+}
+
+.card-header{
+
+    background:var(--primary-color);
+
+    color:white;
+
+    padding:1rem;
+
+}
+
+.card-header h3{
+
+    margin:0;
+
+    font-size:1rem;
+
+    line-height:1.4;
+
+}
+
+.card-header span{
+
+    opacity:.85;
+
+    font-size:.85rem;
+
+}
+
+.card-body{
+
+    padding:1rem;
+
+}
+
+.row{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:.8rem;
+
+    color:var(--text-color);
+
+}
+
+.tags{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:.5rem;
+
+    margin-top:1rem;
+
+}
+
+.card-footer{
+
+    padding:1rem;
+
+}
+
+.card-footer .p-button{
+
+    width:100%;
+
+}

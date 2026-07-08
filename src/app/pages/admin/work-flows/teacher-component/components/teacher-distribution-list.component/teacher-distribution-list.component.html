@@ -1,0 +1,99 @@
+<p-toolbar class="mb-4">
+  <div class="flex justify-content-between align-items-center w-full flex-wrap gap-3">
+
+    <div>
+      <h2 class="m-0">Distribución Académica</h2>
+      <small class="text-color-secondary">
+        Asignaturas asignadas al docente
+      </small>
+    </div>
+
+    <p-select [(ngModel)]="selectedSchoolPeriod" [options]="schoolPeriods()" optionLabel="name" dataKey="id">
+    </p-select>
+
+  </div>
+</p-toolbar>
+
+<div class="cards-container">
+
+  <div class="teacher-card" *ngFor="let teacherDistribution of teacherDistributions()">
+
+    <div class="card-header">
+
+      <h3>
+
+        {{ teacherDistribution.subject.name }}
+
+      </h3>
+
+      <span>
+
+        {{ teacherDistribution.subject.academicPeriod.name }}
+
+      </span>
+
+    </div>
+
+    <div class="card-body">
+
+      <div class="row">
+
+        <span>
+
+          <i [class]="PrimeIcons.CLOCK"></i>
+
+          {{ teacherDistribution.workday.name }}
+
+        </span>
+
+        <span>
+
+          {{ teacherDistribution.parallel.name }}
+
+        </span>
+
+      </div>
+
+      <div class="row">
+
+        <i [class]="PrimeIcons.USER"></i>
+
+        {{ mockTeacherInfo.lastname }}
+        {{ mockTeacherInfo.name }}
+
+      </div>
+
+      <div class="row">
+
+        <i [class]="PrimeIcons.BUILDING"></i>
+
+        {{ teacherDistribution.subject.curriculum.career.name }}
+
+      </div>
+
+      <div class="tags">
+
+        <p-tag *ngFor="let permission of teacherDistribution.partialPermissions"
+          [severity]="permission.enabled ? 'success' : 'danger'">
+
+          {{ permission.partial?.name }}
+
+        </p-tag>
+
+      </div>
+
+    </div>
+
+    <div class="card-footer">
+
+      <p-button 
+      label="Ingresar" 
+      [icon]="PrimeIcons.VERIFIED"
+      (click)="redirectTeacherDistributionGrades(teacherDistribution)">
+      </p-button>
+
+    </div>
+
+  </div>
+
+</div>
